@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MBA Health Ventures</title>
+  <meta name="description" content="MBA Health Ventures — clinicians building practical healthcare technology." />
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#101a33;
+      --text:#e8eefc;
+      --muted:#b7c3e6;
+      --accent:#55d6be;
+      --accent2:#7aa6ff;
+      --border: rgba(255,255,255,.10);
+      --shadow: 0 12px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 1050px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 10% 10%, rgba(85,214,190,.20), transparent 60%),
+        radial-gradient(900px 600px at 90% 20%, rgba(122,166,255,.18), transparent 55%),
+        linear-gradient(180deg, var(--bg), #070b14 70%);
+      line-height:1.55;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:22px 18px 60px}
+    header{
+      position:sticky; top:0; backdrop-filter: blur(10px);
+      background: rgba(11,18,32,.55);
+      border-bottom:1px solid var(--border);
+      z-index:10;
+    }
+    .nav{
+      max-width:var(--max); margin:0 auto; padding:14px 18px;
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; font-weight:750; letter-spacing:.2px;
+    }
+    .logoMark{
+      width:34px; height:34px; border-radius:12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: var(--shadow);
+    }
+    .links{display:flex; gap:14px; flex-wrap:wrap}
+    .links a{
+      color:var(--muted);
+      padding:8px 10px; border-radius:12px;
+    }
+    .links a:hover{background:rgba(255,255,255,.06); color:var(--text)}
+    .hero{
+      padding:46px 0 22px;
+      display:grid; gap:18px;
+    }
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 12px; border:1px solid var(--border);
+      border-radius:999px; color:var(--muted);
+      width:fit-content;
+      background: rgba(255,255,255,.04);
+    }
+    .dot{width:8px; height:8px; border-radius:99px; background:var(--accent)}
+    h1{
+      margin:0;
+      font-size: clamp(34px, 5vw, 54px);
+      line-height:1.05;
+      letter-spacing:-.6px;
+    }
+    .sub{
+      color:var(--muted);
+      font-size: clamp(16px, 2.2vw, 18px);
+      max-width: 70ch;
+      margin: 0;
+    }
+    .ctaRow{display:flex; gap:12px; flex-wrap:wrap; margin-top:8px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:12px 14px;
+      border-radius: 14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      font-weight:650;
+    }
+    .btn.primary{
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color:#071023;
+      box-shadow: var(--shadow);
+    }
+    .btn:hover{transform: translateY(-1px)}
+    .grid{
+      display:grid; gap:14px;
+      grid-template-columns: 1.2fr .8fr;
+      align-items:stretch;
+      margin-top: 22px;
+    }
+    @media (max-width: 900px){ .grid{grid-template-columns:1fr} }
+    .card{
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 1px 0 rgba(255,255,255,.04) inset;
+    }
+    .card h2{margin:0 0 8px; font-size:20px}
+    .card p{margin:0; color:var(--muted)}
+    .section{
+      margin-top: 26px;
+    }
+    .sectionTitle{
+      margin: 0 0 12px;
+      font-size: 18px;
+      color: var(--text);
+      letter-spacing: .2px;
+    }
+    .partners{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 900px){ .partners{grid-template-columns:1fr} }
+    .partnerTop{
+      display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;
+    }
+    .avatar{
+      width:44px; height:44px; border-radius:16px;
+      background: linear-gradient(135deg, rgba(85,214,190,.35), rgba(122,166,255,.35));
+      border: 1px solid var(--border);
+    }
+    .name{font-weight:800; margin:0}
+    .role{margin:0; color:var(--muted); font-size: 13px}
+    .pillRow{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+    .pill{
+      font-size:12px; color:var(--muted);
+      padding:6px 10px; border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+    }
+    footer{
+      margin-top: 26px;
+      color: var(--muted);
+      font-size: 13px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    }
+    .smallLink{color:var(--muted)}
+    .smallLink:hover{color:var(--text)}
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logoMark" aria-hidden="true"></div>
+        <span>MBA Health Ventures</span>
+      </div>
+      <nav class="links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#partners">Partners</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="badge"><span class="dot"></span> Clinician-led • Tech-forward • Practical</div>
+      <h1>Building useful healthcare technology—without the buzzword tax.</h1>
+      <p class="sub">
+        MBA Health Ventures is a small team of healthcare providers focused on designing and developing
+        modern tools that improve patient care, workflow efficiency, and outcomes.
+      </p>
+      <div class="ctaRow">
+        <a class="btn primary" href="#contact">Get in touch</a>
+        <a class="btn" href="#partners">Meet the partners</a>
+      </div>
+    </section>
+
+    <section class="grid section" id="about">
+      <div class="card">
+        <h2>What we do</h2>
+        <p>
+          We build simple, high-impact products for healthcare—clinical calculators, patient-facing tools,
+          and workflow automations—designed by people who actually use them.
+        </p>
+        <div class="pillRow" aria-label="Focus areas">
+          <span class="pill">Clinical decision support</span>
+          <span class="pill">Patient education</span>
+          <span class="pill">Workflow automation</span>
+          <span class="pill">Analytics & reporting</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Our approach</h2>
+        <p>
+          Start with real clinical pain points. Ship fast. Measure outcomes. Iterate.
+          No “AI for AI’s sake.”
+        </p>
+        <div class="pillRow">
+          <span class="pill">Evidence-minded</span>
+          <span class="pill">Security-aware</span>
+          <span class="pill">User-first</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="partners">
+      <h2 class="sectionTitle">Partners</h2>
+
+      <div class="partners">
+        <article class="card">
+          <div class="partnerTop">
+            <div style="display:flex; gap:12px; align-items:center;">
+              <div class="avatar" aria-hidden="true"></div>
+              <div>
+                <p class="name">Muktak</p>
+                <p class="role">Co-Founder • Healthcare Provider</p>
+              </div>
+            </div>
+          </div>
+          <p>
+            Focused on practical innovation—turning everyday clinical problems into tools that are fast,
+            clear, and easy to use.
+          </p>
+          <div class="pillRow">
+            <span class="pill">Product</span>
+            <span class="pill">Operations</span>
+            <span class="pill">Clinical workflow</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="partnerTop">
+            <div style="display:flex; gap:12px; align-items:center;">
+              <div class="avatar" aria-hidden="true"></div>
+              <div>
+                <p class="name">Bhavesh</p>
+                <p class="role">Co-Founder • Healthcare Provider</p>
+              </div>
+            </div>
+          </div>
+          <p>
+            Interested in building scalable healthcare tech that improves efficiency while keeping patient
+            experience front and center.
+          </p>
+          <div class="pillRow">
+            <span class="pill">Strategy</span>
+            <span class="pill">Quality</span>
+            <span class="pill">Implementation</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="partnerTop">
+            <div style="display:flex; gap:12px; align-items:center;">
+              <div class="avatar" aria-hidden="true"></div>
+              <div>
+                <p class="name">Amar</p>
+                <p class="role">Co-Founder • Healthcare Provider</p>
+              </div>
+            </div>
+          </div>
+          <p>
+            Focused on clinically grounded tools that are accurate, streamlined, and actually usable in the
+            real world (aka Tuesday).
+          </p>
+          <div class="pillRow">
+            <span class="pill">Clinical</span>
+            <span class="pill">Data</span>
+            <span class="pill">Patient tools</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <h2 class="sectionTitle">Contact</h2>
+      <div class="card">
+        <p style="margin-bottom:12px;">
+          Want to collaborate, pilot a tool, or just see what we’re building?
+        </p>
+
+        <!-- Replace with your email + domain -->
+        <p>
+          Email: <a class="smallLink" href="mailto:hello@mbahealthventures.com">hello@mbahealthventures.com</a><br/>
+          Location: United States
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <span>© <span id="y"></span> MBA Health Ventures</span>
+      <span>
+        <a class="smallLink" href="#about">About</a> ·
+        <a class="smallLink" href="#partners">Partners</a> ·
+        <a class="smallLink" href="#contact">Contact</a>
+      </span>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
